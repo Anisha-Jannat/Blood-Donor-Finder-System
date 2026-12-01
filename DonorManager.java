@@ -19,4 +19,25 @@ public class DonorManager {
             System.out.println(donors[i].getBloodGroup());
         }
     }
+
+
+public String searchDonor(String bloodGroup) {
+
+    String result = "";
+
+    for (int i = 0; i < count; i++) {
+
+        if (donors[i].getBloodGroup().equals(bloodGroup)) {
+
+            result = result + "Name: " + donors[i].getName() + "\n";
+            result = result + "Phone: " + donors[i].getPhone() + "\n\n";
+        }
+    }
+
+    if (result.equals("")) {
+        return "No donor found";
+    }
+
+    return result;
+}
 }
