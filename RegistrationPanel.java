@@ -1,3 +1,4 @@
+
 package bdf;
 
 import javax.swing.*;
@@ -7,6 +8,8 @@ public class RegistrationPanel {
     public static void main(String[] args) {
 
         JFrame f = new JFrame("Registration");
+
+        DonorManager manager = new DonorManager();
 
         JTextField name = new JTextField();
         JTextField phone = new JTextField();
@@ -31,6 +34,20 @@ public class RegistrationPanel {
         JButton b = new JButton("Register");
         b.setBounds(90, 150, 110, 30);
         f.add(b);
+
+        b.addActionListener(e -> {
+
+            String n = name.getText();
+            String p = phone.getText();
+            String blood = cb.getSelectedItem().toString();
+
+            Donor d = new Donor(n, p, blood);
+
+            manager.addDonor(d);
+
+            JOptionPane.showMessageDialog(f, "Donor Registered Successfully");
+
+        });
 
         f.setSize(320, 250);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
