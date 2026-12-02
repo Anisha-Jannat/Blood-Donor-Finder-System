@@ -4,7 +4,11 @@ import javax.swing.*;
 
 public class SearchPanel extends JFrame {
 
-    public SearchPanel() {
+    DonorManager manager;
+
+    public SearchPanel(DonorManager manager) {
+
+        this.manager = manager;
 
         setTitle("Donor Search");
         setSize(300, 200);
@@ -25,14 +29,16 @@ public class SearchPanel extends JFrame {
         add(b);
 
         b.addActionListener(e -> {
+
             String blood = cb.getSelectedItem().toString();
-            JOptionPane.showMessageDialog(this, blood);
+
+            String result = manager.searchDonor(blood);
+
+            JOptionPane.showMessageDialog(this, result);
         });
 
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocation(450, 100);
         setVisible(true);
-    }
-
-    public static void main(String[] args) {
-        new SearchPanel();
     }
 }
