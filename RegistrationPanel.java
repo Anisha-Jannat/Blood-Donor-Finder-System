@@ -5,11 +5,15 @@ import javax.swing.*;
 
 public class RegistrationPanel {
 
-    public static void main(String[] args) {
+    DonorManager manager;
+    DonorTablePanel table;
+
+    public RegistrationPanel(DonorManager manager, DonorTablePanel table) {
+
+        this.manager = manager;
+        this.table = table;
 
         JFrame f = new JFrame("Registration");
-
-        DonorManager manager = new DonorManager();
 
         JTextField name = new JTextField();
         JTextField phone = new JTextField();
@@ -37,20 +41,32 @@ public class RegistrationPanel {
 
         b.addActionListener(e -> {
 
-            String n = name.getText();
-            String p = phone.getText();
+            String n = name.getText().trim();
+            String p = phone.getText().trim();
             String blood = cb.getSelectedItem().toString();
 
-            Donor d = new Donor(n, p, blood);
+            if (n.equals("") || p.equals("")) {
+                JOptionPane.showMessageDialog(f, "Please fill all fields");
+            }
+            else if (!p.matches("01[3-9][0-9]{8}")) {
+                JOptionPane.showMessageDialog(f, "Please enter a valid phone number");
+            }
+            else {
+                Donor d = new Donor(n, p, blood);
+                manager.addDonor(d);
 
-            manager.addDonor(d);
+                table.loadDonors();
 
-            JOptionPane.showMessageDialog(f, "Donor Registered Successfully");
+                JOptionPane.showMessageDialog(f, "Donor Registered Successfully");
 
+                name.setText("");
+                phone.setText("");
+            }
         });
 
         f.setSize(320, 250);
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setLocation(100, 100);
         f.setVisible(true);
     }
 }
