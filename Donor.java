@@ -5,12 +5,16 @@ public class Donor {
 
     private String name;
     private String phone;
+    private String address;
     private String bloodGroup;
 
-    public Donor(String name, String phone, String bloodGroup) {
+    public Donor(String name, String phone, String address, String bloodGroup) {
+
         this.name = name;
         this.phone = phone;
+        this.address = address;
         this.bloodGroup = bloodGroup;
+
     }
 
     public String getName() {
@@ -29,6 +33,14 @@ public class Donor {
         this.phone = phone;
     }
 
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
     public String getBloodGroup() {
         return bloodGroup;
     }
@@ -36,4 +48,5 @@ public class Donor {
     public void setBloodGroup(String bloodGroup) {
         this.bloodGroup = bloodGroup;
     }
+
 }
