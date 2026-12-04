@@ -15,13 +15,14 @@ public class DonorTablePanel extends JFrame {
         this.manager = manager;
 
         setTitle("Donor List");
-        setSize(450, 300);
+        setSize(550, 300);
         setLayout(new BorderLayout());
 
         model = new DefaultTableModel();
 
         model.addColumn("Name");
         model.addColumn("Phone");
+        model.addColumn("Address");
         model.addColumn("Blood Group");
 
         JTable table = new JTable(model);
@@ -52,6 +53,7 @@ public class DonorTablePanel extends JFrame {
             model.addRow(new Object[] {
                 manager.donors[i].getName(),
                 manager.donors[i].getPhone(),
+                manager.donors[i].getAddress(),
                 manager.donors[i].getBloodGroup()
             });
         }
