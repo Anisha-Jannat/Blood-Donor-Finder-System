@@ -7,7 +7,10 @@ public class Main {
         DonorManager manager = new DonorManager();
 
         DonorTablePanel table = new DonorTablePanel(manager);
+        new RegistrationPanel(manager, table);
+
+        new SearchPanel(manager);
 
     }
-
 }
+ 
