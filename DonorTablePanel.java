@@ -3,7 +3,6 @@ package bdf;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.BorderLayout;
 
 public class DonorTablePanel extends JFrame {
 
@@ -14,9 +13,19 @@ public class DonorTablePanel extends JFrame {
 
         this.manager = manager;
 
-        setTitle("Donor List");
-        setSize(550, 300);
-        setLayout(new BorderLayout());
+        setTitle("Blood Donor Finder System");
+        setSize(390, 280);
+        setLayout(null);
+        setResizable(false);
+
+        JLabel title = new JLabel("Donor List", SwingConstants.CENTER);
+        title.setFont(new java.awt.Font("Serif", java.awt.Font.BOLD, 20));
+        title.setBounds(80, 5, 220, 30);
+        add(title);
+
+        JSeparator line = new JSeparator();
+        line.setBounds(15, 38, 350, 2);
+        add(line);
 
         model = new DefaultTableModel();
 
@@ -26,12 +35,15 @@ public class DonorTablePanel extends JFrame {
         model.addColumn("Blood Group");
 
         JTable table = new JTable(model);
+        table.setRowHeight(23);
 
         JScrollPane sp = new JScrollPane(table);
-        add(sp, BorderLayout.CENTER);
+        sp.setBounds(15, 50, 350, 145);
+        add(sp);
 
         JButton refresh = new JButton("Refresh");
-        add(refresh, BorderLayout.SOUTH);
+        refresh.setBounds(125, 205, 120, 30);
+        add(refresh);
 
         refresh.addActionListener(e -> {
             loadDonors();
@@ -40,7 +52,7 @@ public class DonorTablePanel extends JFrame {
         loadDonors();
 
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLocation(800, 100);
+        setLocation(100, 330);
         setVisible(true);
     }
 
