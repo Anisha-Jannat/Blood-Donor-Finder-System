@@ -72,6 +72,7 @@ public class RegistrationPanel extends JFrame {
         add(clear);
 
         JLabel drop = new JLabel("💧", SwingConstants.CENTER);
+        drop.setForeground(Color.RED);
         drop.setFont(new Font("Serif", Font.BOLD, 65));
         drop.setBounds(380, 65, 120, 90);
         add(drop);
